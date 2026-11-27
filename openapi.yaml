@@ -1,0 +1,105 @@
+openapi: 3.0.3
+info:
+  title: Sanctions Screening API
+  version: 1.0.0
+  description: |
+    Screen names against the three major official sanctions lists: OFAC SDN (US Treasury), UN Security Council Consolidated List, and EU Consolidated Financial Sanctions List.
+    Fuzzy + alias matching with a 0-100 matchScore, entity types (Individual / Entity / Vessel), single and batch (up to 20 names) endpoints. Data is refreshed daily from the official sources and every response includes dataLastUpdated and source attribution.
+servers:
+  - url: https://sanctions-screening-api4.p.rapidapi.com
+externalDocs:
+  description: Subscribe (free plan) and code examples
+  url: https://rapidapi.com/ahmedsaidmorsy206/api/sanctions-screening-api4
+security:
+  - rapidApiKey: []
+    rapidApiHost: []
+paths:
+  /search:
+    get:
+      operationId: search
+      summary: Screen a single name
+      parameters:
+        - name: name
+          in: query
+          required: true
+          schema: { type: string }
+          description: Full name to screen (person, company or vessel)
+        - name: type
+          in: query
+          required: false
+          schema: { type: string, enum: [Individual, Entity, Vessel, Aircraft] }
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, default: 10, maximum: 50 }
+      responses:
+        '200':
+          description: Matches ordered by matchScore
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  query: { type: string }
+                  matchCount: { type: integer }
+                  matches:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        name: { type: string }
+                        matchScore: { type: integer }
+                        matchType: { type: string, enum: [exact, fuzzy, alias] }
+                        matchedAlias: { type: string }
+                        entityType: { type: string }
+                        source: { type: string }
+                        programs: { type: array, items: { type: string } }
+                        aliases: { type: array, items: { type: string } }
+                  dataLastUpdated: { type: object }
+                  attribution: { type: string }
+  /batch:
+    post:
+      operationId: batch
+      summary: Screen up to 20 names in one request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [names]
+              properties:
+                names:
+                  type: array
+                  maxItems: 20
+                  items: { type: string }
+                type: { type: string, enum: [Individual, Entity, Vessel, Aircraft] }
+                limit: { type: integer, default: 5, maximum: 20 }
+      responses:
+        '200':
+          description: One result block per submitted name
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  results:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        query: { type: string }
+                        matchCount: { type: integer }
+                        matches: { type: array, items: { type: object } }
+                  dataLastUpdated: { type: object }
+                  attribution: { type: string }
+components:
+  securitySchemes:
+    rapidApiKey:
+      type: apiKey
+      in: header
+      name: x-rapidapi-key
+    rapidApiHost:
+      type: apiKey
+      in: header
+      name: x-rapidapi-host
