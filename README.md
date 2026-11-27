@@ -4,6 +4,8 @@ Screen names against the OFAC SDN, UN Security Council and EU consolidated sanct
 
 **Subscribe on RapidAPI (free plan: 100 requests/month): https://rapidapi.com/ahmedsaidmorsy206/api/sanctions-screening-api4**
 
+Prefer pay per event? Use the Apify Actor: https://apify.com/kyb-api-toolkit/sanctions-list-screening
+
 ## Quick start
 
 1. Open the link above and subscribe to the BASIC (free) plan.
