@@ -37,6 +37,10 @@ Base URL: `https://sanctions-screening-api4.p.rapidapi.com`
 
 Every response includes `dataLastUpdated` per list and an official-source `attribution`.
 
+## Postman
+
+Import [`sanctions.postman_collection.json`](sanctions.postman_collection.json) into Postman, set the `RAPIDAPI_KEY` collection variable, and send the requests.
+
 ## Plans
 
 | Plan | Price | Requests / month |

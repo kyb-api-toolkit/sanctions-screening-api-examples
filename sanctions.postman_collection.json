@@ -1,0 +1,90 @@
+{
+  "info": {
+    "name": "Sanctions Screening API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "RAPIDAPI_KEY",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Search name",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-rapidapi-host",
+            "value": "sanctions-screening-api4.p.rapidapi.com"
+          },
+          {
+            "key": "x-rapidapi-key",
+            "value": "{{RAPIDAPI_KEY}}"
+          }
+        ],
+        "url": {
+          "raw": "https://sanctions-screening-api4.p.rapidapi.com/search?name=Vladimir Putin&limit=3",
+          "protocol": "https",
+          "host": [
+            "sanctions-screening-api4",
+            "p",
+            "rapidapi",
+            "com"
+          ],
+          "path": [
+            "search"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "Vladimir Putin"
+            },
+            {
+              "key": "limit",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Batch",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-rapidapi-host",
+            "value": "sanctions-screening-api4.p.rapidapi.com"
+          },
+          {
+            "key": "x-rapidapi-key",
+            "value": "{{RAPIDAPI_KEY}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://sanctions-screening-api4.p.rapidapi.com/batch",
+          "protocol": "https",
+          "host": [
+            "sanctions-screening-api4",
+            "p",
+            "rapidapi",
+            "com"
+          ],
+          "path": [
+            "batch"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"names\": [\n    \"Vladimir Putin\",\n    \"Jane Smith\"\n  ],\n  \"limit\": 3\n}"
+        }
+      }
+    }
+  ]
+}
