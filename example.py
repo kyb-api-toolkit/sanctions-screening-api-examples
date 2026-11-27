@@ -31,7 +31,7 @@ if __name__ == "__main__":
     print(json.dumps(res, indent=2)[:1500])
 
     print("--- batch ---")
-    res = post("/batch", {"names": ["Acme Trading LLC", "Jane Smith"], "limit": 3})
+    res = post("/batch", {"names": ["Vladimir Putin", "Jane Smith"], "limit": 3})
     for block in res["results"]:
         top = block["matches"][0] if block["matches"] else None
         print(block["query"], "->", (top["name"], top["matchScore"]) if top else "no match")

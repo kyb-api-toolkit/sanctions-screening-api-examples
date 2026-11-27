@@ -23,7 +23,7 @@ async function post(path, body) {
 const single = await get("/search", { name: "Vladimir Putin", limit: "3" });
 console.log(JSON.stringify(single, null, 2).slice(0, 1500));
 
-const batch = await post("/batch", { names: ["Acme Trading LLC", "Jane Smith"], limit: 3 });
+const batch = await post("/batch", { names: ["Vladimir Putin", "Jane Smith"], limit: 3 });
 for (const block of batch.results) {
   const top = block.matches[0];
   console.log(block.query, "->", top ? `${top.name} (${top.matchScore})` : "no match");
